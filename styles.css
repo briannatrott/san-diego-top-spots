@@ -1,0 +1,83 @@
+body {
+    background-image: url("san-diego.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Poppins', sans-serif;
+}
+table {
+    background-color: rgb(0, 96, 128, 0.75);
+    width: 80%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+th, td {
+    padding: 12px;
+    color:bisque
+}
+td {
+    line-height: 1.5;
+}
+td:first-child {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+h1 {
+    text-align: center;
+    color: #333;
+    font-size: 2.5em;
+    font-family: 'Princess Sofia', cursive;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    background-image: url("sun.png");
+    background-size: 100px 100px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+a {
+    color: sandybrown;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+a:hover {
+    color: darkorange;
+}
+th {
+    background-color: rgba(0, 96, 128, 0.8);
+    color: bisque;
+    font-size: 1.2em;
+    text-align: left; 
+}
+footer {
+    text-align: center;
+    color: bisque;
+    padding: 20px;
+    font-size: 0.9em;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 600px) {
+    table {
+        width: 95%;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 0.85em;
+    }
+
+    td:first-child {
+        font-size: 0.9em;
+    }
+
+    a {
+        white-space: normal;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+}
