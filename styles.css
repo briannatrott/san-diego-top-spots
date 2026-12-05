@@ -81,3 +81,14 @@ footer {
         font-size: 1.8em;
     }
 }
+#sort-name {
+    cursor: pointer;
+}
+#sort-name:hover {
+    background-color: rgba(176, 221, 227, 0.25);
+}
+#sort-name::after {
+    content: " ▼";
+}
+
+
