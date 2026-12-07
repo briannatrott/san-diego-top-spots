@@ -4,7 +4,8 @@ $(document).ready(function () {
     function drawRows() {
       $('#spots').empty();
       spots.forEach(function (spot) {
-        $('#spots').append('<tr><td>' + spot.name + '</td><td>' + spot.description + '</td><td><a href="https://www.google.com/maps?q=' + spot.location + '" target="_blank">Open in Google Maps</a></td></tr>');
+        const distance = spot.distance ? spot.distance.toFixed(0) : 'N/A';
+         $('#spots').append('<tr><td>' + spot.name + '</td><td>' + spot.description + '</td><td>' + distance + '</td><td><a href="https://www.google.com/maps?q=' + spot.location + '" target="_blank">Open in Google Maps</a></td></tr>');
       });
   }
   drawRows();
@@ -13,6 +14,18 @@ $(document).ready(function () {
 
    spots.forEach(function (spot) {
      L.marker(spot.location).addTo(map).bindTooltip('<b>' + spot.name + '</b><br>' + spot.description);
+   });
+   navigator.geolocation.getCurrentPosition(function (position) {
+    const userLat = position.coords.latitude;
+    const userLng = position.coords.longitude;
+
+    L.marker([userLat, userLng]).addTo(map).bindTooltip('You are here');
+
+    spots.forEach(function (spot) {
+      spot.distance = map.distance([userLat, userLng], spot.location) / 1609.34; 
+    });
+    
+    drawRows();
    });
 
   let ascending = true;
