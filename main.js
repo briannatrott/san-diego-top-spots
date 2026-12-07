@@ -8,6 +8,12 @@ $(document).ready(function () {
       });
   }
   drawRows();
+   const map = L.map('map').setView([32.7157, -117.1611], 12);
+   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+
+   spots.forEach(function (spot) {
+     L.marker(spot.location).addTo(map).bindTooltip('<b>' + spot.name + '</b><br>' + spot.description);
+   });
 
   let ascending = true;
 

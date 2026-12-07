@@ -90,5 +90,11 @@ footer {
 #sort-name::after {
     content: " ▼";
 }
-
+#map {
+    height: 400px;
+    width: 80%;
+    margin: 20px auto;
+    border: 2px solid #006080;
+    border-radius: 10px;
+}
 
